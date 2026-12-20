@@ -2,6 +2,7 @@
 --   gcc, tree-sitter(nvim-treesitter)
 --   ripgrep(telescope.nvim)
 -- optional
+--   awk(trim_whitespace)
 --   pip, npm(LSP)
 
 -- -- --
