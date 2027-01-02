@@ -2,7 +2,7 @@ return {
   {
     "saghen/blink.cmp",
     version = "1.*",
-    dependencies = { "L3MON4D3/LuaSnip" },
+    dependencies = { "rafamadriz/friendly-snippets" },
     opts = {
       keymap = {
         ["<CR>"] = { "select_and_accept", "fallback" },
@@ -16,7 +16,10 @@ return {
         },
       },
       cmdline = {
-        keymap = { preset = 'inherit' },
+        keymap = {
+          preset = 'inherit',
+          ['<CR>'] = { 'select_accept_and_enter', 'fallback' },
+        },
         completion = { menu = { auto_show = true } },
       },
     },

@@ -8,8 +8,6 @@ local languages = {
   "markdown",
   "markdown_inline",
   "python",
-  "vim",
-  "vimdoc",
   "yaml",
   "sql",
   "powershell",
@@ -18,30 +16,39 @@ local languages = {
 return {
   {
     "nvim-treesitter/nvim-treesitter",
-    event = { "BufReadPost", "VeryLazy" },
+    branch = "main",
+    lazy = false,
     build = ":TSUpdate",
-  },
-  {
-    "MeanderingProgrammer/treesitter-modules.nvim",
-    dependencies = { "nvim-treesitter/nvim-treesitter" },
-    init = function ()
-      vim.env.CC = 'gcc'
+    init = function()
+      vim.env.CC = "gcc"
     end,
-    opts = {
-      ensure_installed = languages,
-      fold = { enable = true },
-      highlight = { enable = true },
-      indent = { enable = true },
-      incremental_selection = {
-        enable = true,
-        keymaps = {
-          init_selection = "<C-t>",
-          node_incremental = "<C-t>",
-          scope_incremental = false,
-          node_decremental = "<bs>",
-        },
-      },
-    },
+    config = function()
+      -- replicate `ensure_installed`, runs asynchronously, skips existing languages
+      require("nvim-treesitter").install(languages)
+
+      vim.api.nvim_create_autocmd("FileType", {
+        group = vim.api.nvim_create_augroup("TreeSitter", {}),
+        callback = function(ev)
+          if vim.bo[ev.buf].buftype ~= "" then
+            return
+          end
+          local lang = vim.treesitter.language.get_lang(ev.match)
+          if not lang or not vim.treesitter.language.add(lang) then
+            return
+          end
+
+          -- replicate `highlight = { enable = true }`
+          vim.treesitter.start(ev.buf, lang)
+
+          -- replicate `fold = { enable = true }`
+          vim.wo[0][0].foldexpr = "v:lua.vim.treesitter.foldexpr()"
+          vim.wo[0][0].foldmethod = "expr"
+
+          -- replicate `indent = { enable = true }`
+          vim.bo[ev.buf].indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
+        end,
+      })
+    end,
   },
   {
     "nvim-treesitter/nvim-treesitter-context",
@@ -49,18 +56,13 @@ return {
       { "nvim-treesitter/nvim-treesitter" },
     },
     cmd = { "TSContext" },
-    config = function()
-      require("treesitter-context").setup({
-        enable = false,
-      })
-    end,
+    opts = {
+      enable = false,
+    },
   },
   {
     "windwp/nvim-ts-autotag",
-    event = "VeryLazy",
-    dependencies = {
-      { "nvim-treesitter/nvim-treesitter" },
-    },
+    opts = {},
   },
   { "hiphish/rainbow-delimiters.nvim",
     event = "VeryLazy",

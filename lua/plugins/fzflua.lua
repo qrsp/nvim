@@ -14,18 +14,10 @@ return {
             layout = "vertical",
           },
         },
-        keymap = {
-          builtin = {
-            true, -- uncomment to inherit all the below in your custom config
-            ["?"]     = "toggle-help",
-            ["<C-p>"] = "toggle-preview",
-          },
-        },
         actions = {
           files = {
             true, -- uncomment to inherit all the below in your custom config
             ["enter"] = actions.file_edit,
-            ["alt-."] = actions.toggle_hidden,
             ["ctrl-t"] = require("trouble.sources.fzf").actions.open,
           },
         },

@@ -19,14 +19,13 @@ return {
       require('ibus').setup({
         insert_engines = { 'rime', 'mozc-jp' },
         normal_engines = { 'xkb:us::eng' },
-        no_mappings = false
       })
       vim.g.input_method = require('ibus')
     end
   },
   {
     "kkew3/jieba.vim",
-    tag = "v2.1.1",
+    branch = "release",
     build = ":call jieba_vim#install()",
     init = function()
       vim.g.jieba_vim_lazy = 1

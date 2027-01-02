@@ -15,14 +15,15 @@ local colorscheme = {
           }
         end,
       })
-      vim.cmd([[colorscheme tokyonight-night]])
+      vim.cmd.colorscheme("tokyonight-night")
     end,
   },
   {
     "catppuccin/nvim",
     cond = false,
+    priority = 1000,
     name = "catppuccin",
-    init = function()
+    config = function()
       require("catppuccin").setup({
         flavour = "macchiato",
         highlight_overrides = {
@@ -44,24 +45,25 @@ local colorscheme = {
   {
     "sainnhe/sonokai",
     cond = false,
+    priority = 1000,
     config = function()
-      local styless = { 'default', 'atlantis', 'andromeda', 'maia' }
-      vim.g.sonokai_style = styless[math.random(5)]
+      local styles = { 'default', 'atlantis', 'andromeda', 'maia' }
+      vim.g.sonokai_style = styles[math.random(#styles)]
       vim.g.sonokai_better_performance = 1
       vim.cmd.colorscheme("sonokai")
-      vim.api.nvim_set_hl(0, 'TSStrong', { link = 'orange' })
+      vim.api.nvim_set_hl(0, '@markup.strong', { link = 'orange' })
     end
   },
   { "jonestristand/dune.nvim",
     cond = false,
-    name = "dune.nvim",
     priority = 1000,
+    name = "dune.nvim",
     config = function()
       vim.cmd.colorscheme("dune-atreides")
     end,
   },
 }
 
-math.randomseed(vim.loop.now())
-colorscheme[math.random(#colorscheme)]["cond"] = true
+math.randomseed(vim.uv.now())
+colorscheme[math.random(#colorscheme)].cond = true
 return colorscheme

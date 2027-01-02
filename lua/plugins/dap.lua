@@ -1,16 +1,5 @@
 return {
   {
-    "jay-babu/mason-nvim-dap.nvim",
-    dependencies = "mason.nvim",
-    cmd = { "DapInstall", "DapUninstall" },
-    opts = {
-      handlers = {},
-      ensure_installed = {
-        "python",
-      },
-    },
-  },
-  {
     "mfussenegger/nvim-dap",
     dependencies = {
       {
@@ -50,12 +39,7 @@ return {
           { "<leader>dPc", function() require('dap-python').test_class() end,  desc = "Debug Class",  ft = "python" },
         },
         config = function()
-          local path = "$MASON/packages/debugpy"
-          if jit.os == "Linux" then
-            require("dap-python").setup(path .. "/venv/bin/python")
-          else
-            require("dap-python").setup(path .. "/venv/Scripts/python")
-          end
+          require("dap-python").setup("debugpy-adapter")
         end,
       },
     },

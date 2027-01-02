@@ -6,15 +6,13 @@ return {
   {
     'sQVe/sort.nvim',
     cmd = "Sort",
-    config = function()
-      require('sort').setup({
-        mappings = {
-          operator = false,
-          textobject = false,
-          motion = false,
-        },
-      })
-    end,
+    opts = {
+      mappings = {
+        operator = false,
+        textobject = false,
+        motion = false,
+      },
+    },
   },
   {
     'kristijanhusak/vim-dadbod-ui',
@@ -68,34 +66,13 @@ return {
         desc = "Flash"
       },
 
-      { "S",     mode = { "n", "x", "o" }, function() require("flash").treesitter() end,        desc = "Flash Treesitter" },
+      { "S",     mode = { "n", "o" },      function() require("flash").treesitter() end,        desc = "Flash Treesitter" },
       { "r",     mode = "o",               function() require("flash").remote() end,            desc = "Remote Flash" },
       { "R",     mode = { "o", "x" },      function() require("flash").treesitter_search() end, desc = "Treesitter Search" },
       { "<c-s>", mode = { "c" },           function() require("flash").toggle() end,            desc = "Toggle Flash Search" },
     },
   },
-  {
-    "nvim-mini/mini.trailspace",
-    cmd = "Trailspace",
-    version = "*",
-    config = function()
-      require("mini.trailspace").setup()
-      vim.api.nvim_create_user_command("Trailspace", function()
-        MiniTrailspace.trim()
-      end, {})
-    end,
-  },
-  { "jghauser/follow-md-links.nvim", event = "VeryLazy", },
-  {
-    "numToStr/Comment.nvim",
-    event = "VeryLazy",
-    config = function()
-      require("Comment").setup()
-    end,
-  },
-  { "tpope/vim-unimpaired",          event = "VeryLazy", },
   { "nvim-tree/nvim-web-devicons",   event = "VeryLazy", },
-  { "farmergreg/vim-lastplace" },
   {
     "windwp/nvim-autopairs",
     event = "InsertEnter",
@@ -105,9 +82,6 @@ return {
     "kylechui/nvim-surround",
     version = "*",
     event = "VeryLazy",
-    config = function()
-      require("nvim-surround").setup({})
-    end,
   },
   -- Disable highlight automatic
   { "romainl/vim-cool", event = "VeryLazy", },
@@ -116,13 +90,11 @@ return {
     keys = {
       { "<F1>", "<Cmd>ZenMode<CR>" },
     },
-    config = function()
-      require("zen-mode").setup({
-        window = {
-          backdrop = 0.75,
-          width = 100
-        }
-      })
-    end
+    opts = {
+      window = {
+        backdrop = 0.75,
+        width = 100
+      }
+    },
   },
 }

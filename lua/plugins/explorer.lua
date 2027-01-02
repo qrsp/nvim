@@ -27,20 +27,17 @@ return {
   },
   {
     "nvim-tree/nvim-tree.lua",
-    keys = { "<F2>" },
-    config = function()
-      require("nvim-tree").setup({
-        view = {
-          number = true,
-          relativenumber = true,
+    keys = { { "<F2>", "<Cmd>NvimTreeToggle<CR>", desc = "Toggle File Explorer" } },
+    opts = {
+      view = {
+        number = true,
+        relativenumber = true,
+      },
+      ui = {
+        confirm = {
+          trash = false,
         },
-        ui = {
-          confirm = {
-            trash = false,
-          },
-        },
-      })
-      vim.keymap.set("n", "<F2>", "<CMD>NvimTreeToggle<CR>", { desc = "Open parent directory" })
-    end,
+      },
+    },
   },
 }

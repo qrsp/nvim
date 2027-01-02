@@ -6,7 +6,6 @@ return {
       return {
         options = {
           globalstatus = true,
-          disabled_filetypes = { statusline = { "dashboard", "alpha", "starter" } },
           component_separators = { left = '', right = '|' },
         },
         sections = {
